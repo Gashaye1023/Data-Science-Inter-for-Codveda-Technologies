@@ -1,0 +1,62 @@
+
+### Explanation of the Code
+1. **Loading the Dataset**:
+   - Reads `Data/US-Economic-News.csv` with `encoding='latin1'` to avoid the `UnicodeDecodeError`.
+   - Prints the column names and a sample of the `relevance` and `text` columns to verify the data.
+
+2. **Preprocessing**:
+   - **Lowercasing**: Converts text to lowercase for consistency.
+   - **Remove HTML Tags**: Strips `<br>` tags (seen in the dataset sample) using regex.
+   - **Remove Punctuation/Numbers**: Keeps only alphabetic characters and spaces.
+   - **Tokenization**: Uses NLTK’s `word_tokenize` to split text into words.
+   - **Stopword Removal**: Removes common English stopwords (e.g., "the", "is").
+   - **Lemmatization**: Uses `WordNetLemmatizer` to reduce words to their base form (e.g., "running" → "run").
+   - **Join Tokens**: Combines tokens back into a string for TF-IDF vectorization.
+
+3. **Label Preparation**:
+   - Maps `relevance` values (`yes` → 1, `no` → 0) for binary classification.
+   - Drops rows with missing `relevance` values to ensure valid labels.
+   - Checks for any missing labels after mapping.
+
+4. **TF-IDF Vectorization**:
+   - Uses `TfidfVectorizer` to convert text into numerical features, limiting to 5000 features to manage memory and reduce noise.
+   - Fits the vectorizer on the training data and transforms both training and test data.
+
+5. **Model Training**:
+   - Trains a Logistic Regression model on the TF-IDF features.
+   - Logistic Regression is chosen for its robustness with sparse TF-IDF vectors and interpretability.
+
+6. **Evaluation**:
+   - Splits data into 80% training and 20% test sets.
+   - Computes precision, recall, and F1-score for the test set.
+   - Prints a detailed classification report with metrics for both classes (`Not Relevant` and `Relevant`).
+
+7. **Output**:
+   - Saves the processed dataset to `processed_us_economic_news.csv` for further analysis.
+   - Prints evaluation metrics and a classification report.
+
+### Expected Output
+The script will output:
+- Confirmation that the CSV loaded successfully.
+- Column names and a sample of the data.
+- Evaluation metrics (e.g., `Precision: 0.85`, `Recall: 0.80`, `F1-Score: 0.82`, depending on the data).
+- A detailed classification report showing metrics for both classes.
+- Confirmation that the processed dataset was saved.
+
+### Handling the "Model Accuracy: 0.00" Issue
+Your earlier output mentioned "Model Accuracy: 0.00", which could be from a previous attempt at training a model. This could occur due to:
+- **Unbalanced Classes**: The dataset may have a skewed distribution of `relevance` values (e.g., many more `no` than `yes`). The classification report will show if one class dominates.
+- **Improper Preprocessing**: If the text wasn’t properly cleaned or vectorized, the model might fail to learn meaningful patterns.
+- **Missing Labels**: If many rows had missing `relevance` values, the model might have been trained on insufficient data.
+- **Model Choice**: A poorly tuned model (e.g., Naive Bayes on noisy data) could perform badly.
+
+The script above addresses these by:
+- Dropping rows with missing labels.
+- Using robust preprocessing and TF-IDF.
+- Choosing Logistic Regression, which is less sensitive to noise than Naive Bayes.
+- Providing a detailed classification report to diagnose class-specific performance.
+
+If the accuracy is still low, you can:
+- Check class distribution:
+  ```python
+  print(df['relevance'].value_counts())

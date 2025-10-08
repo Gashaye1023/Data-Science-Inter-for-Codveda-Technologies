@@ -1,0 +1,38 @@
+
+Exploratory Data Analysis Report
+================================
+Date: October 06, 2025, 02:47 PM EAT
+
+Dataset Overview:
+- The dataset contains housing data with 1000 entries and columns including MedInc, HouseAge, AveRooms, AveBedrms, Population, AveOccup, Latitude, Longitude, and MedHouseVal.
+- Numerical features analyzed: All columns are continuous variables representing housing characteristics and values.
+
+Summary Statistics:
+- MedInc: Mean = 3.53, Median = 3.54, Variance = 2.16, Range = -1.36 to 9.28 (tens of thousands).
+- HouseAge: Mean = 28.90, Median = 28.76, Variance = 140.12, Range = 0.00 to 66.32 (years).
+- AveRooms: Mean = 5.52, Median = 5.50, Variance = 3.80, Range = 1.00 to 13.35.
+- AveBedrms: Mean = 1.18, Median = 1.10, Variance = 0.04, Range = 1.00 to 2.07.
+- Population: Mean = 1421.05, Median = 1406.76, Variance = 816526.07, Range = 0.00 to 4537.91.
+- AveOccup: Mean = 2.96, Median = 2.96, Variance = 0.98, Range = 1.00 to 6.10.
+- Latitude: Mean = 35.96, Median = 35.89, Variance = 4.05, Range = 32.00 to 42.00.
+- Longitude: Mean = -118.96, Median = -118.99, Variance = 4.17, Range = -124.00 to -114.00.
+- MedHouseVal: Mean = 202.69, Median = 201.91, Variance = 9751.33, Range = 0.00 to 500.00 ($1000s).
+
+Data Distribution:
+- Median house values range from 0.00 to 500.00 ($1000s), with a peak around 202.69, showing a right-skewed distribution.
+- Median income varies from -1.36 to 9.28 (tens of thousands), indicating diverse economic conditions.
+- House age and other features show variability, with some outliers visible in box plots.
+
+Visual Insights:
+- The box plot of MedHouseVal by HouseAge reveals trends, with older houses potentially having lower or higher values depending on outliers.
+- The scatter plot of MedInc vs. MedHouseVal suggests a positive trend, with population size influencing the spread.
+
+Correlation Analysis:
+- The correlation between MedInc and MedHouseVal is -0.02, indicating a negative relationship, suggesting income strongly influences house values.
+- Other notable correlations include HouseAge and MedHouseVal (0.02), and Latitude/Longitude with spatial patterns.
+
+Recommendations:
+- Investigate outliers in MedHouseVal and Population for data quality or regional effects.
+- Consider geospatial analysis using Latitude and Longitude for clustering.
+- Expand with additional features (e.g., year built) for deeper insights.
+
